@@ -12,7 +12,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       // theme: AppTheme.lightTheme,
-      routerConfig: AppPages.router,
+      routerConfig: AppRoutes.router,
     );
   }
 }
