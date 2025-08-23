@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:ibanking_flutter/core/themes/app_colors.dart';
+import 'package:ibanking_flutter/core/themes/app_text_styles.dart';
 
 class AppFormButton extends StatelessWidget {
   final String text;
@@ -14,11 +15,11 @@ class AppFormButton extends StatelessWidget {
       required this.onPressed,
       this.bgColor = AppColors.primaryDark,
       this.textColor = Colors.white,
-      this.isDisabled = true});
+      this.isDisabled = false});
 
   @override
   Widget build(BuildContext context) {
-    final bool disabled = isDisabled || onPressed == null;
+    final bool disabled = isDisabled || onPressed == () {};
     return SizedBox(
       width: double.infinity,
       height: 44,
@@ -27,18 +28,14 @@ class AppFormButton extends StatelessWidget {
           backgroundColor: bgColor,
           foregroundColor: textColor,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(16),
           ),
           elevation: 3,
         ),
         onPressed: disabled ? null : onPressed,
         child: Text(
           text,
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-            color: textColor,
-          ),
+          style: AppTextStyles.body1.copyWith(color: textColor),
         ),
       ),
     );

@@ -32,6 +32,7 @@ dependencies:
     sdk: flutter
   google_fonts: ^6.3.0
   go_router: ^15.1.2
+  flutter_svg: ^2.2.0
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -62,6 +63,8 @@ flutter:
   assets:
     - assets/navigator/
     - assets/icons/
+    - assets/ilustrations/
+    - assets/images/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

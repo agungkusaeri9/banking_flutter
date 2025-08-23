@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:ibanking_flutter/core/themes/app_theme.dart';
 import 'package:ibanking_flutter/routes/app_routes.dart';
 
 void main() {
@@ -11,7 +12,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
-      // theme: AppTheme.lightTheme,
+      theme: AppTheme.lightTheme,
       routerConfig: AppRoutes.router,
     );
   }

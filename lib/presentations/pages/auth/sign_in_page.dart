@@ -3,8 +3,8 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:ibanking_flutter/core/themes/app_colors.dart';
 import 'package:ibanking_flutter/core/themes/app_images.dart';
 import 'package:ibanking_flutter/core/themes/app_text_styles.dart';
-import 'package:ibanking_flutter/presentations/pages/widgets/form/app_form_button.dart';
-import 'package:ibanking_flutter/presentations/pages/widgets/form/app_input.dart';
+import 'package:ibanking_flutter/presentations/widgets/form/app_form_button.dart';
+import 'package:ibanking_flutter/presentations/widgets/form/app_form_input.dart';
 import 'package:ibanking_flutter/routes/app_routes.dart';
 import 'package:go_router/go_router.dart';
 
