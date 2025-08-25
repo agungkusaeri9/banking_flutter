@@ -107,7 +107,11 @@ class SignInPage extends StatelessWidget {
                                 ],
                               ),
                               const SizedBox(height: 30),
-                              AppFormButton(text: "Sign In", onPressed: () {}),
+                              AppFormButton(
+                                  text: "Sign In",
+                                  onPressed: () {
+                                    context.push(AppRoutes.home);
+                                  }),
                               const SizedBox(height: 20),
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.center,

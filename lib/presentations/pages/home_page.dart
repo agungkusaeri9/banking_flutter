@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:ibanking_flutter/core/themes/app_colors.dart';
 import 'package:ibanking_flutter/core/themes/app_images.dart';
 import 'package:ibanking_flutter/core/themes/app_text_styles.dart';
+import 'package:ibanking_flutter/presentations/widgets/custom_bottom_nav.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -12,18 +13,16 @@ class HomePage extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          /// 🔵 Background biru (header)
           Container(
-            height: double.infinity, // tinggi header
+            height: double.infinity,
             color: AppColors.primaryDark,
           ),
 
-          /// 🟡 Container kuning full ke bawah dengan radius atas
           Positioned.fill(
-            top: 150, // mulai dari bawah header biru
+            top: 150,
             child: Container(
               decoration: const BoxDecoration(
-                color: Colors.white,
+                color: AppColors.neutral0,
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(40),
                   topRight: Radius.circular(40),
@@ -43,7 +42,19 @@ class HomePage extends StatelessWidget {
                         children: [
                           categoryCard(
                               title: "Account and Card",
-                              image: AppImages.wallet),
+                              image: AppImages.wallet,
+                              onTap: () {
+                                showDialog(
+                                  context: context,
+                                  builder: (BuildContext context) {
+                                    return const AlertDialog(
+                                      title: Text("Account and Card"),
+                                      content: Text(
+                                          "Ini isi dialog untuk Account and Card."),
+                                    );
+                                  },
+                                );
+                              }),
                           categoryCard(
                               title: "Transfer", image: AppImages.transfer),
                           categoryCard(
@@ -140,48 +151,54 @@ class HomePage extends StatelessWidget {
           ),
         ],
       ),
+      // bottomNavigationBar: const CustomBottomNav(),
     );
   }
 
-  Row categoryCard({required String title, required String image}) {
+  Row categoryCard({
+    required String title,
+    required String image,
+    void Function()? onTap,
+  }) {
     return Row(
       children: [
-        Container(
-          height: 100,
-          width: 100,
-          padding: const EdgeInsets.all(4.0),
-          decoration: BoxDecoration(
-            color: AppColors.neutral0,
-            borderRadius: BorderRadius.circular(20),
-            boxShadow: const [
-              BoxShadow(
-                  color: AppColors.neutral200,
-                  blurRadius: 2.0,
-                  spreadRadius: 1.0),
-            ],
-          ),
-          child: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Image.asset(
-                  image,
-                  height: 28,
-                  width: 28,
-                ),
-                const SizedBox(
-                  height: 10,
-                ),
-                Text(
-                  title,
-                  style: AppTextStyles.caption2,
-                  textAlign: TextAlign.center,
-                )
+        InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(20),
+          child: Container(
+            height: 100,
+            width: 100,
+            padding: const EdgeInsets.all(4.0),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(20),
+              boxShadow: const [
+                BoxShadow(
+                    color: AppColors.neutral200,
+                    blurRadius: 0.1,
+                    spreadRadius: 0.002),
               ],
             ),
+            child: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Image.asset(
+                    image,
+                    height: 28,
+                    width: 28,
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    title,
+                    style: AppTextStyles.caption2,
+                    textAlign: TextAlign.center,
+                  ),
+                ],
+              ),
+            ),
           ),
-        )
+        ),
       ],
     );
   }
